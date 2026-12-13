@@ -169,7 +169,6 @@
   z-index: 5;
   box-sizing: border-box;
   min-width: 178px;
-  max-width: 200px;
   padding: 12px;
   border: 1px solid var(--border);
   border-radius: 10px;
@@ -194,14 +193,14 @@
 }
 .tt-rows {
   margin: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
+  display: grid;
+  /* Figma: two equal columns, values left-aligned; a column grows only when its text needs it */
+  grid-template-columns: minmax(max-content, 1fr) minmax(max-content, 1fr);
+  column-gap: 0;
+  row-gap: 4px;
 }
 .tt-rows > div {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
+  display: contents;
 }
 .tt-rows dt {
   color: var(--muted);
