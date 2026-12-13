@@ -21,12 +21,6 @@
 .tone-ink { color: var(--ink); }
 .tone-muted { color: var(--muted); }
 
-/* Numbers inside body text: Number/S */
-.num {
-  font-family: var(--font-mono);
-  font-weight: 400;
-}
-
 /* ── KPIs ─────────────────────────────────────────────────────────── */
 .kpis {
   display: flex;

@@ -1,7 +1,6 @@
 import { useId } from 'react'
 import type { WidgetState } from '../states'
 import { DeliveryChart } from './DeliveryChart'
-import { Rich } from './Rich'
 import { usePresence } from '../lib/usePresence'
 import dashedDot from '../assets/icons/dashed-dot.svg'
 import infoIcon from '../assets/icons/info.svg'
@@ -41,7 +40,7 @@ export function DeliveryWidget({ state, onRetry }: Props) {
                   <img src={dashedDot} width={16} height={16} alt="" />
                 </span>
               )}
-              <Fade text={t.pre} rich />
+              <Fade text={t.pre} />
             </p>
           )}
         </section>
@@ -68,7 +67,7 @@ export function DeliveryWidget({ state, onRetry }: Props) {
                     text={t.st}
                   />
                 )}
-                {t.sd && <Fade className="t-body muted" text={t.sd} rich />}
+                {t.sd && <Fade className="t-body muted" text={t.sd} />}
               </span>
             </div>
           )}
@@ -86,8 +85,8 @@ export function DeliveryWidget({ state, onRetry }: Props) {
 
       {(t.f1 || t.f2) && (
         <footer className="widget-footer t-body muted">
-          {t.f1 && <Fade text={t.f1} rich />}
-          {t.f2 && <Fade text={t.f2} rich />}
+          {t.f1 && <Fade text={t.f1} />}
+          {t.f2 && <Fade text={t.f2} />}
         </footer>
       )}
     </article>
@@ -95,14 +94,14 @@ export function DeliveryWidget({ state, onRetry }: Props) {
 }
 
 /** Text that cross-fades when its content changes. */
-function Fade({ text, className = '', rich }: { text: string | null; className?: string; rich?: boolean }) {
+function Fade({ text, className = '' }: { text: string | null; className?: string }) {
   const items = usePresence(text ?? '', text ?? '')
   if (text == null) return null
   return (
     <span className={`fade ${className}`}>
       {items.map((i) => (
         <span key={i.key} className={i.leaving ? 'fade-item leave' : 'fade-item enter'} aria-hidden={i.leaving || undefined}>
-          {rich ? <Rich text={i.value} /> : i.value}
+          {i.value}
         </span>
       ))}
     </span>
@@ -144,9 +143,7 @@ function Legend({ state }: { state: WidgetState }) {
         s.legendNote ? (
           <li key={key} className={`legend-item legend-note ${leaving ? 'leave' : 'enter'}`}>
             {s.paused ? <PausedSwatch /> : s.revised ? <RevisedSwatch /> : <AcrReadingSwatch />}
-            <span className="t-body muted">
-              <Rich text={s.legendNote} />
-            </span>
+            <span className="t-body muted">{s.legendNote}</span>
           </li>
         ) : null,
       )}
