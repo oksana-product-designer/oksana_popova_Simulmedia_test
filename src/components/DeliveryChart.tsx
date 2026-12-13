@@ -208,20 +208,7 @@ function AreaLayers({ series }: { series: Series }) {
         </>
       )}
       {series.forecast.length > 1 && (
-        <>
-          <path d={bandPath(series.fcHi, series.fcLo)} fill="var(--ink)" fillOpacity={0.12} />
-          {[series.fcHi, series.fcLo].map((edge, i) => (
-            <path
-              key={i}
-              d={linePath(edge)}
-              fill="none"
-              stroke="var(--ink)"
-              strokeOpacity={0.5}
-              strokeDasharray="3 3"
-              strokeDashoffset={1.5}
-            />
-          ))}
-        </>
+        <path d={bandPath(series.fcHi, series.fcLo)} fill="var(--ink)" fillOpacity={0.12} />
       )}
     </>
   )
