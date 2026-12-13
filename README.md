@@ -32,6 +32,9 @@ Open the URL Vite prints (usually http://localhost:5173).
 ## Using the prototype
 
 - **Switch states**: click a state in the sidebar, or press ↑/↓ (or ←/→) anywhere on the page.
+- **On a phone or tablet** (narrower than 1040 px) the sidebar becomes a top bar: ‹ / › step through
+  the states and tapping the state name opens the full list. The widget keeps its 700 px design and
+  scrolls sideways on screens narrower than that.
 - **Link to a state**: the active state is kept in the URL, e.g. `?state=paused`.
   IDs: `scheduled`, `launched`, `early-flight`, `mid-flight`, `postlogs-delayed`, `paused`, `ended`,
   `final`, `on-track`, `ahead`, `at-risk`, `sources-disagree`, `numbers-revised`, `partial-postlogs`,

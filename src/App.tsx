@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { DEFAULT_STATE_ID, STATES, findState } from './states'
 import { DeliveryWidget } from './components/DeliveryWidget'
 import { StateSwitcher } from './components/StateSwitcher'
+import { MobileStateNav } from './components/MobileStateNav'
 
 function idFromUrl(): string {
   const id = new URLSearchParams(window.location.search).get('state')
@@ -66,8 +67,12 @@ export default function App() {
   return (
     <div className="page">
       <StateSwitcher activeId={activeId} onSelect={select} />
+      <MobileStateNav activeId={activeId} onSelect={select} />
       <main className="stage">
-        <DeliveryWidget state={state} onRetry={retry} />
+        {/* The widget keeps its fixed 700px design; on narrow screens it scrolls sideways. */}
+        <div className="widget-scroll">
+          <DeliveryWidget state={state} onRetry={retry} />
+        </div>
         <div className="caption" aria-live="polite">
           <h1>
             {index}. {state.name}
