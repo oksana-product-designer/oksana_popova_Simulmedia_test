@@ -1,0 +1,380 @@
+/* ── Card ─────────────────────────────────────────────────────────── */
+.widget {
+  box-sizing: border-box;
+  width: 700px;
+  padding: 32px;
+  border-radius: 20px;
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  color: var(--ink);
+}
+.widget p {
+  margin: 0;
+}
+
+.ink { color: var(--ink); }
+.muted { color: var(--muted); }
+.tone-neg { color: var(--negative); }
+.tone-ink { color: var(--ink); }
+.tone-muted { color: var(--muted); }
+
+/* Numbers inside body text: Number/S */
+.num {
+  font-family: var(--font-mono);
+  font-weight: 400;
+}
+
+/* ── KPIs ─────────────────────────────────────────────────────────── */
+.kpis {
+  display: flex;
+  align-items: flex-start;
+}
+.kpi {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.kpi-label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.kpi-value {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  white-space: nowrap;
+}
+.kpi-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+.kpi-status {
+  gap: 4px;
+}
+.status-text {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+.status-icon {
+  flex: none;
+  display: block;
+}
+.dashed-dot {
+  position: relative;
+  flex: none;
+  width: 14px;
+  height: 14px;
+}
+.dashed-dot img {
+  position: absolute;
+  inset: -1px;
+  display: block;
+}
+
+/* Info icon + tooltip */
+.info-tip {
+  position: relative;
+  display: inline-flex;
+}
+.info-btn {
+  display: block;
+  width: 15px;
+  height: 15px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: help;
+}
+.info-btn img {
+  display: block;
+}
+.info-btn:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+.info-bubble {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: -12px;
+  z-index: 10;
+  width: 216px;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  box-shadow: var(--shadow-tooltip);
+  color: var(--ink);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-2px);
+  transition: opacity 150ms var(--ease), transform 150ms var(--ease), visibility 150ms;
+  pointer-events: none;
+}
+.info-btn:hover + .info-bubble,
+.info-btn:focus-visible + .info-bubble {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+/* ── Chart block ─────────────────────────────────────────────────── */
+.chart-block {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.chart {
+  position: relative;
+  width: 636px;
+  height: 300px;
+  border-radius: 4px;
+  outline: none;
+}
+.chart:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+}
+.chart svg {
+  display: block;
+}
+.chart .axis,
+.chart .today-label {
+  position: absolute;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.chart .axis {
+  color: var(--muted);
+}
+.chart .axis-y {
+  left: 0;
+  width: 39.5px;
+  text-align: right;
+}
+.chart .axis-x {
+  top: 280px;
+}
+.chart .today-label {
+  top: 4px;
+  color: var(--ink);
+}
+
+/* Hover tooltip */
+.tooltip {
+  position: absolute;
+  z-index: 5;
+  box-sizing: border-box;
+  min-width: 178px;
+  max-width: 200px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  box-shadow: var(--shadow-tooltip);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.tooltip p {
+  margin: 0;
+}
+.tt-muted {
+  color: var(--muted);
+}
+.tt-value {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.tt-rows {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.tt-rows > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+.tt-rows dt {
+  color: var(--muted);
+}
+.tt-rows dd {
+  margin: 0;
+  color: var(--ink);
+}
+.tt-source {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.tt-source img {
+  display: block;
+}
+
+/* Legend */
+.legend {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+}
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+.legend-item img,
+.legend-item svg {
+  display: block;
+  flex: none;
+}
+.legend-note.enter {
+  animation: fade-in var(--motion) var(--ease) both;
+}
+.legend-note.leave {
+  display: none;
+}
+
+/* ── Footer ───────────────────────────────────────────────────────── */
+.widget-footer {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-subtle);
+  white-space: nowrap;
+}
+
+/* ── Error ────────────────────────────────────────────────────────── */
+.error-panel {
+  box-sizing: border-box;
+  width: 636px;
+  height: 300px;
+  border-radius: 8px;
+  background: var(--surface-muted);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+}
+.error-panel img {
+  display: block;
+}
+.retry-btn {
+  margin-top: 16px; /* 8px spacer + 8px gap, as in Figma */
+  padding: 8px 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  transition: background-color 120ms var(--ease), border-color 120ms var(--ease);
+}
+.retry-btn:hover {
+  border-color: var(--planned);
+}
+.retry-btn:active {
+  background: var(--surface-muted);
+}
+.retry-btn:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+/* ── Loading skeleton ─────────────────────────────────────────────── */
+.skeleton {
+  display: block;
+  flex: none;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--border-subtle) 0%, #f6f7f9 50%, var(--border-subtle) 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+.skeleton-chart {
+  width: 636px;
+  height: 300px;
+  border-radius: 8px;
+  background: linear-gradient(90deg, var(--surface-muted) 0%, #fcfcfd 50%, var(--surface-muted) 100%);
+  background-size: 200% 100%;
+}
+.sk-value {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+.sk-row {
+  display: flex;
+  gap: 4px;
+}
+.legend-skeleton {
+  gap: 16px;
+}
+.footer-skeleton {
+  padding-top: 16px;
+}
+
+@keyframes shimmer {
+  from { background-position: 100% 0; }
+  to { background-position: -100% 0; }
+}
+
+/* ── State transitions: cross-fade ───────────────────────────────── */
+.fade {
+  display: inline-grid;
+  white-space: nowrap;
+}
+.fade-item {
+  grid-area: 1 / 1;
+}
+.layer.enter,
+.fade-item.enter {
+  animation: fade-in var(--motion) var(--ease) both;
+}
+.layer.leave,
+.fade-item.leave {
+  animation: fade-out var(--motion) var(--ease) both;
+  pointer-events: none;
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes fade-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .layer.enter,
+  .fade-item.enter,
+  .skeleton {
+    animation: none;
+  }
+  .layer.leave,
+  .fade-item.leave {
+    display: none;
+  }
+  .info-bubble {
+    transition: none;
+  }
+}

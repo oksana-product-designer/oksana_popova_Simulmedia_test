@@ -1,0 +1,42 @@
+/* Design tokens — taken from the Figma file (TV+ campaign delivery widget). */
+:root {
+  --ink: #16181d;            /* primary text, post-log line */
+  --muted: #6b7080;          /* secondary text */
+  --surface: #ffffff;        /* card */
+  --surface-muted: #f8f9fb;  /* future zone, chart placeholders */
+  --border-subtle: #eef0f3;  /* grid lines, skeleton */
+  --border: #d9dce2;         /* baseline, dividers, cutoff line */
+  --planned: #a8aebb;        /* planned line */
+  --preliminary: #1fa2ff;    /* ACR */
+  --negative: #e03400;       /* behind pace / at risk */
+  --negative-tint: #fdf0ec;
+  --goal: #d5630b;           /* impression goal line (Figma: color/goal) */
+
+  --page: #f3f4f6;
+
+  --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  --shadow-card: 0 8px 24px 0 #1018280f, 0 1px 2px 0 #1018280f;
+  --shadow-tooltip: 0 6px 16px 0 #1018281f;
+
+  --motion: 220ms;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* Text styles (line-height: normal = Figma "auto") */
+.t-body {
+  font: 400 12px/normal var(--font-sans);
+}
+.t-body-strong {
+  font: 600 12px/normal var(--font-sans);
+}
+.t-num-xl {
+  font: 500 40px/normal var(--font-mono);
+}
+.t-num-m {
+  font: 400 16px/normal var(--font-mono);
+}
+.t-num-s {
+  font: 400 12px/normal var(--font-mono);
+}
