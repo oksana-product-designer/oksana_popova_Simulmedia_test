@@ -44,21 +44,11 @@ Open the URL Vite prints (usually http://localhost:5173).
 
 ## Deploy
 
-It is a static site: `npm run build` writes everything to `dist/`.
+Live: https://oksana-product-designer.github.io/oksana_popova_Simulmedia_test/
 
-**Netlify**: push the repo and choose "Import from Git", or drag the `dist/` folder onto
-app.netlify.com/drop. `netlify.toml` already sets the build command and publish folder.
-With the CLI:
-
-```bash
-npx netlify deploy --build --prod
-```
-
-**Vercel**: import the repo, or run the CLI. `vercel.json` sets the Vite preset.
-
-```bash
-npx vercel --prod
-```
+The site is deployed to GitHub Pages by `.github/workflows/deploy.yml` on every push to `main`:
+it runs `npm run build` and publishes `dist/`. In the repository settings, **Pages → Source** must
+be set to **GitHub Actions**. The Vite `base` in `vite.config.ts` matches the repository name.
 
 ## How it is built
 
